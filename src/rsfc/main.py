@@ -26,6 +26,15 @@ def main(repo, local, b, v, ftr, id, metadata, t, s):
 
     if b and v:
         raise click.UsageError("You can't use '-b' and '-v' at the same time.")
+    
+    
+    if id is not None:
+        from rsfc.utils.registry import test_registry
+        import rsfc.rsfc_checks  # noqa: F401  (registers the checks)
+        if test_registry.get_test(id) is None:
+            raise click.UsageError(
+                f"Unknown test id '{id}'. Valid ids: {', '.join(test_registry.get_test_ids())}"
+            )
 
     click.echo("Making preparations...")
     

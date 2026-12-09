@@ -103,6 +103,14 @@ class TestInvalidInputs:
         assert result.exit_code == 2
         assert "is a directory" in result.output
         mock_assessment.assert_not_called()
+        
+    @pytest.mark.parametrize("test_id", ["RSFC-99-9", "rsfc-01-1", "foo"])
+    def test_unknown_test_id(self, runner, mock_assessment, test_id):
+        result = runner.invoke(main, ["--repo", REPO, "--id", test_id])
+        assert result.exit_code == 2
+        assert f"Unknown test id '{test_id}'" in result.output
+        assert "RSFC-01-1" in result.output  # lists the valid ids
+        mock_assessment.assert_not_called()
 
     def test_unknown_option(self, runner, mock_assessment):
         result = runner.invoke(main, ["--repo", REPO, "--does-not-exist"])

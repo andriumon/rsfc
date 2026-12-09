@@ -10,7 +10,7 @@ from rsfc.utils.registry import test_registry
 @test_registry.register_test("RSFC-01-1", args=["somef_data"])
 def id_presence_and_resolves(somef_data):
 
-    if "identifier" not in somef_data:
+    if not somef_data.get("identifier"):
         output = "false"
         evidence = constants.EVIDENCE_NO_IDENTIFIER_FOUND
         suggest = constants.SUGGEST_NO_IDENTIFIER

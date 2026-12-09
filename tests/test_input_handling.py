@@ -306,10 +306,20 @@ class TestTestIdInput:
         assert ev.get_results() == []
         assert "does not include necessary data 'somef_data'" in capsys.readouterr().out
 
-    @pytest.mark.xfail(strict=True, raises=ZeroDivisionError,
-                       reason="Unknown --id leaves 0 checks and generate_badge divides by zero")
-    def test_unknown_id_does_not_break_badge(self):
-        rsfc_helpers.generate_badge([])
+    def test_badge_without_checks_returns_none(self):
+        assert rsfc_helpers.generate_badge([]) is None
+
+    @pytest.mark.parametrize("passed,total,score,color", [
+        (10, 10, 100, "brightgreen"),
+        (9, 10, 90, "brightgreen"),
+        (7, 10, 70, "green"),
+        (5, 10, 50, "yellow"),
+        (4, 10, 40, "red"),
+        (0, 3, 0, "red"),
+    ])
+    def test_badge_score_and_color(self, passed, total, score, color):
+        checks = [{"output": "true"}] * passed + [{"output": "false"}] * (total - passed)
+        assert f"coverage_{score}%25-{color}" in rsfc_helpers.generate_badge(checks)
 
     def test_rate_limit_inside_a_check_is_propagated(self, monkeypatch):
         from rsfc.utils.exceptions import GithubRateLimitExceeded

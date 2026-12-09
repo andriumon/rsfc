@@ -18,8 +18,17 @@ def is_github_repository(repo_url):
         supported = False
 
     if supported:
-        response = requests.head(repo_url, allow_redirects=True, timeout=5)
-        if response.status_code == 200:
+        try:
+            response = requests.head(repo_url, allow_redirects=True, timeout=5)
+        except requests.RequestException:
+            # Timeout, DNS failure, too many redirects... we cannot tell either way
+            response = None
+
+        if response is None:
+            output = "indeterminate"
+            evidence = "Could not connect to the repository URL"
+            suggest = "N/A"
+        elif response.status_code == 200:
             output = "true"
             evidence = constants.EVIDENCE_IS_IN_GITHUB_OR_GITLAB
             suggest = "N/A"

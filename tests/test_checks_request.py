@@ -65,10 +65,9 @@ class TestRSFC_01_1:
     def test_no_identifier(self, check_assert):
         check_assert(self.run({}), "RSFC-01-1", "false")
 
-    @pytest.mark.xfail(strict=True, raises=UnboundLocalError,
-                       reason="'identifier' present but empty list -> variables never assigned")
-    def test_empty_identifier_list(self, check_assert):
-        check_assert(self.run({"identifier": []}), "RSFC-01-1", "false")
+    @pytest.mark.parametrize("value", [[], None], ids=["empty_list", "none"])
+    def test_empty_identifier(self, check_assert, value):
+        check_assert(self.run({"identifier": value}), "RSFC-01-1", "false")
 
 
 # --------------------------------------------------------------------------- #
@@ -142,11 +141,12 @@ class TestRSFC_09_1:
             check_assert(self.run("https://bitbucket.org/o/r"), "RSFC-09-1", "false")
         head.assert_not_called()
 
-    @pytest.mark.xfail(strict=True, raises=requests.ConnectionError,
-                       reason="requests.head has no try/except: a network error breaks the run")
-    def test_network_error_is_indeterminate(self, check_assert):
-        with patch.object(frsm_09.requests, "head", side_effect=requests.ConnectionError):
-            check_assert(self.run(REPO), "RSFC-09-1", "indeterminate")
+    @pytest.mark.parametrize("exc", [requests.Timeout, requests.ConnectionError, requests.TooManyRedirects])
+    def test_network_error_is_indeterminate(self, check_assert, exc):
+        with patch.object(frsm_09.requests, "head", side_effect=exc):
+            result = self.run(REPO)
+        check_assert(result, "RSFC-09-1", "indeterminate")
+        assert result["evidence"] == "Could not connect to the repository URL"
 
 
 # --------------------------------------------------------------------------- #
@@ -202,9 +202,16 @@ class TestChecksWithGhData:
         fake_gh_data.issues = issues
         check_assert(frsm_17.commits_linked_issues(fake_gh_data), "RSFC-17-3", expected)
 
-    @pytest.mark.xfail(strict=True,
-                       reason="'#1' matches inside '#12': the check returns 'true' without a real link")
-    def test_issue_1_does_not_match_issue_12(self, fake_gh_data, check_assert):
-        fake_gh_data.commits = ("url", [{"sha": "abc1234", "commit": {"message": "fixes #12"}}])
+    @pytest.mark.parametrize("message,expected", [
+        ("fixes #12", "false"),          # '#1' must not match inside '#12'
+        ("see #100", "false"),
+        ("fixes #1", "true"),
+        ("fixes #1.", "true"),
+        ("(#1) refactor", "true"),
+        ("closes #1, #2", "true"),
+        ("#1", "true"),
+    ])
+    def test_issue_number_matches_exactly(self, fake_gh_data, check_assert, message, expected):
+        fake_gh_data.commits = ("url", [{"sha": "abc1234", "commit": {"message": message}}])
         fake_gh_data.issues = [{"number": 1}]
-        check_assert(frsm_17.commits_linked_issues(fake_gh_data), "RSFC-17-3", "false")
+        check_assert(frsm_17.commits_linked_issues(fake_gh_data), "RSFC-17-3", expected)

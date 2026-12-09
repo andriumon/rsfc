@@ -112,7 +112,7 @@ def cross_check_any_issue(issues, commits_list):
         for issue in issues:
             issue_number = issue.get("iid") or issue.get("number")
             
-            if f"#{issue_number}" in commit_message:
+            if re.search(rf"#{issue_number}(?!\d)", commit_message):
                 found_links.append(f"Commit '{commit_sha}' linked to Issue #{issue_number}")
                 
     return found_links
@@ -196,8 +196,12 @@ def remove_git_from_url(url):
 
 def generate_badge(checks):
     
-    passed_tests = sum(check.get("output", "") == "true" for check in checks)
     total_checks = len(checks)
+    if total_checks == 0:
+        # Nothing was assessed: there is no meaningful coverage to show
+        return None
+
+    passed_tests = sum(check.get("output", "") == "true" for check in checks)
     score = round((passed_tests/total_checks)*100)
     
     if score >= 90:
