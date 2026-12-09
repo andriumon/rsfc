@@ -254,9 +254,6 @@ class TestExecutionMode:
             if info is not None:  # unregistered ones are covered by the test below
                 assert "gh_data" not in info["args"], tid
 
-    @pytest.mark.xfail(strict=True,
-                       reason='Missing comma in LOCAL_EXEC_TESTS: "RSFC-16-1," "RSFC-18-1" '
-                              'is concatenated, so neither runs in local mode')
     def test_all_local_tests_are_registered(self):
         from rsfc.utils.registry import test_registry
         import rsfc.rsfc_checks  # noqa: F401
