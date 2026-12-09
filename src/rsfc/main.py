@@ -31,7 +31,7 @@ def main(repo, local, b, v, ftr, id, metadata, t, s):
     
     from rsfc.rsfc_core import start_assessment
     from rsfc.utils.rsfc_helpers import resolve_w3id, remove_git_from_url
-    from rsfc.utils.exceptions import GithubRateLimitExceeded
+    from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundError
     
     if repo:
         click.echo("Checking if url is w3id")
@@ -48,6 +48,9 @@ def main(repo, local, b, v, ftr, id, metadata, t, s):
     except GithubRateLimitExceeded as e:
         click.echo(click.style(f"\nERROR: {e}", fg="red"), err=True)
         click.echo("If you want to keep using RSFC, please use a Github token. More information available in this project's README file.")
+        sys.exit(1)
+    except RepositoryNotFoundError as e:
+        click.echo(click.style(f"\nERROR: {e}", fg="red"), err=True)
         sys.exit(1)
     
     output_dir = './rsfc_output/'

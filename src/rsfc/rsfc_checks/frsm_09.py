@@ -8,7 +8,7 @@ from rsfc.harvesters.github_harvester import detect_repo_type
 
 
 @test_registry.register_test("RSFC-09-1", args=["repo_url"])
-def test_is_github_repository(repo_url):
+def is_github_repository(repo_url):
     # TODO: change the name of the function?
 
     try:

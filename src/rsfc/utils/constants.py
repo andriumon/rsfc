@@ -565,7 +565,7 @@ CHECKERS_DICT = {
     'rsfc' : {
         'name' : 'RSFC',
         'id' : 'https://w3id.org/rsfc/',
-        'version' : '0.2.2'
+        'version' : '0.2.3'
     }
 }
 
@@ -709,7 +709,7 @@ LOCAL_EXEC_TESTS = [
     "RSFC-14-2",
     "RSFC-15-1",
     "RSFC-15-2",
-    "RSFC-16-1,"
+    "RSFC-16-1",
     "RSFC-18-1",
     "RSFC-19-1",
     "RSFC-21-1",

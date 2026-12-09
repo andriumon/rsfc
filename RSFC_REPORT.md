@@ -1,18 +1,18 @@
-# Quality Assessment for rsfc 0.2.1
+# Quality Assessment for rsfc 0.2.2
 
-An automated assessment of the rsfc tool based on the EVERSE software quality indicators, run on 2026-11-05.
+An automated assessment of the rsfc tool based on the EVERSE software quality indicators, run on 2026-12-09.
 
 ## General Information
 
 - **Software:** rsfc
 - **Repository:** https://github.com/oeg-upm/rsfc
-- **Assessment date:** 2026-11-05T13:43:48Z
+- **Assessment date:** 2026-12-09T07:16:12Z
 - **Total checks:** 43
 
 ## Summary
 
-- **Passed (`true`)**: 34
-- **Failed (`false`)**: 9
+- **Passed (`true`)**: 36
+- **Failed (`false`)**: 7
 - **Errors (`error`)**: 0
 
 ## Results Table
@@ -26,7 +26,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 | [RSFC-03-2](https://w3id.org/rsfc/test/RSFC-03-2) | Releases have version and identifier | true |
 | [RSFC-03-3](https://w3id.org/rsfc/test/RSFC-03-3) | Release versions follow SemVer or CalVer | true |
 | [RSFC-03-4](https://w3id.org/rsfc/test/RSFC-03-4) | Release identifiers follow the same scheme | true |
-| [RSFC-03-5](https://w3id.org/rsfc/test/RSFC-03-5) | Last release version corresponds to version in package file | false |
+| [RSFC-03-5](https://w3id.org/rsfc/test/RSFC-03-5) | Last release version corresponds to version in package file | true |
 | [RSFC-03-6](https://w3id.org/rsfc/test/RSFC-03-6) | There is a version number stated in metadata files | true |
 | [RSFC-04-1](https://w3id.org/rsfc/test/RSFC-04-1) | Metadata files exist | true |
 | [RSFC-04-2](https://w3id.org/rsfc/test/RSFC-04-2) | There is a README file | true |
@@ -56,7 +56,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 | [RSFC-15-2](https://w3id.org/rsfc/test/RSFC-15-2) | License is in SPDX format | true |
 | [RSFC-16-1](https://w3id.org/rsfc/test/RSFC-16-1) | License is referenced in metadata files | true |
 | [RSFC-17-2](https://w3id.org/rsfc/test/RSFC-17-2) | Repository has a commit history | true |
-| [RSFC-17-3](https://w3id.org/rsfc/test/RSFC-17-3) | Commits are linked to issues | false |
+| [RSFC-17-3](https://w3id.org/rsfc/test/RSFC-17-3) | Commits are linked to issues | true |
 | [RSFC-18-1](https://w3id.org/rsfc/test/RSFC-18-1) | There are citations | true |
 | [RSFC-19-1](https://w3id.org/rsfc/test/RSFC-19-1) | Repository has continuous integration workflows | true |
 | [RSFC-20-1](https://w3id.org/rsfc/test/RSFC-20-1) | Repository has an issue tracker | true |
@@ -204,6 +204,8 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for release tags in the repository
 - **Evidence:** These releases were found:
+	- https://github.com/oeg-upm/rsfc/releases/tag/v0.2.2
+	- https://github.com/oeg-upm/rsfc/releases/tag/v0.2.1
 	- https://github.com/oeg-upm/rsfc/releases/tag/v0.2.0
 	- https://github.com/oeg-upm/rsfc/releases/tag/v0.1.9
 	- https://github.com/oeg-upm/rsfc/releases/tag/v0.1.8
@@ -248,10 +250,10 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 #### Last release consistency
 
 - **Test ID:** https://w3id.org/rsfc/test/RSFC-03-5
-- **Result:** false
+- **Result:** true
 - **Process:** Checks if the latest release tag matches the version stated in the codemeta or package files of the repository
-- **Evidence:** Latest release does not match the latest version stated
-- **Suggestions:** It is good practice to keep consistency between the version of your latest release and the version in your metadata files
+- **Evidence:** Latest release matches the latest version stated in the metadata files
+- **Suggestions:** N/A
 
 ### persistent_and_unique_identifier
 
@@ -600,10 +602,10 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for a file named 'LICENSE' or 'LICENSE.md' in the root of the repository.
 - **Evidence:** A license was found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/LICENSE
 	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json
 	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/CITATION.cff
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/LICENSE
 - **Suggestions:** N/A
 
 <a id="software_has_license-https---w3id-org-rsfc-test-rsfc-15-2"></a>
@@ -689,17 +691,19 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Checks if the software repository has a commits history
 - **Evidence:** A commit history was found in:
-	- https://api.github.com/repos/oeg-upm/rsfc/commits?sha=main&since=2026-08-07T13:43:37.114438+00:00&per_page=100
+	- https://api.github.com/repos/oeg-upm/rsfc/commits?sha=main&since=2026-09-10T07:15:58.442812+00:00&per_page=100
 - **Suggestions:** N/A
 
 <a id="version_control_use-https---w3id-org-rsfc-test-rsfc-17-3"></a>
 #### Commits are linked to issues
 
 - **Test ID:** https://w3id.org/rsfc/test/RSFC-17-3
-- **Result:** false
+- **Result:** true
 - **Process:** Checks if there is at least one of the existing issues (opened or closed) referenced in any of the commits made in the default branch of the repository
-- **Evidence:** There is not any commits linked to any issues in the repository
-- **Suggestions:** It is good practice to indicate in your commits which issues you are targeting or solving
+- **Evidence:** There is at least one commit linked to an issue
+	- Commit '6b997fa' linked to Issue #102
+	- Commit '9107933' linked to Issue #102
+- **Suggestions:** N/A
 
 ### versioning_standards_use
 

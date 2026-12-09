@@ -8,7 +8,7 @@ from rsfc.utils.registry import test_registry
 
 
 @test_registry.register_test("RSFC-01-1", args=["somef_data"])
-def test_id_presence_and_resolves(somef_data):
+def id_presence_and_resolves(somef_data):
 
     if "identifier" not in somef_data:
         output = "false"
@@ -76,7 +76,7 @@ def test_id_presence_and_resolves(somef_data):
 
 
 @test_registry.register_test("RSFC-01-3", args=["somef_data"])
-def test_id_common_schema(somef_data):
+def id_common_schema(somef_data):
     output = "true"
     evidence = constants.EVIDENCE_ID_COMMON_SCHEMA
     suggest = "N/A"
@@ -157,7 +157,7 @@ def test_id_common_schema(somef_data):
 
 
 @test_registry.register_test("RSFC-01-2", args=["somef_data"])
-def test_id_associated_with_software(somef_data):
+def id_associated_with_software(somef_data):
     id_locations = {"codemeta.json": False, "CITATION.cff": False, "README.md": False}
 
     if "identifier" in somef_data and isinstance(somef_data["identifier"], list):
