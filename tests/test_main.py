@@ -1,9 +1,9 @@
 """
-Tests de la interfaz de línea de comandos (rsfc.main).
+Tests for the command-line interface (rsfc.main).
 
-Comprueban que el CLI distingue entre combinaciones de opciones válidas e
-inválidas ANTES de lanzar la evaluación. ``start_assessment`` siempre está
-mockeado: aquí solo nos interesa qué llega (o no llega) al núcleo.
+They check that the CLI tells valid and invalid option combinations apart
+BEFORE launching the assessment. ``start_assessment`` is always mocked:
+here we only care about what reaches (or does not reach) the core.
 """
 
 import json
@@ -17,7 +17,7 @@ from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundErr
 
 REPO = "https://github.com/owner/repo"
 FAKE_ASSESSMENT = {"checks": [{"test_id": "RSFC-01-1", "output": "true"}]}
-FAKE_TABLE = "+---- tabla ----+"
+FAKE_TABLE = "+---- table ----+"
 
 
 @pytest.fixture
@@ -27,7 +27,7 @@ def runner():
 
 @pytest.fixture
 def mock_assessment():
-    """Mockea el núcleo para que el CLI no haga nada real."""
+    """Mock the core so the CLI does nothing real."""
     with patch(
         "rsfc.rsfc_core.start_assessment",
         return_value=(FAKE_ASSESSMENT, FAKE_TABLE),
@@ -37,24 +37,24 @@ def mock_assessment():
 
 @pytest.fixture
 def local_repo(tmp_path):
-    d = tmp_path / "mi_repo"
+    d = tmp_path / "my_repo"
     d.mkdir()
     return str(d)
 
 
 # --------------------------------------------------------------------------- #
-# Combinaciones INVÁLIDAS: deben fallar con UsageError (exit code 2)
-# y no llegar nunca a start_assessment.
+# INVALID combinations: must fail with UsageError (exit code 2)
+# and never reach start_assessment.
 # --------------------------------------------------------------------------- #
 class TestInvalidInputs:
 
-    def test_sin_repo_ni_local(self, runner, mock_assessment):
+    def test_neither_repo_nor_local(self, runner, mock_assessment):
         result = runner.invoke(main, [])
         assert result.exit_code == 2
         assert "Either '--repo' or '--local' must be passed" in result.output
         mock_assessment.assert_not_called()
 
-    def test_repo_y_local_a_la_vez(self, runner, mock_assessment, local_repo):
+    def test_repo_and_local_together(self, runner, mock_assessment, local_repo):
         result = runner.invoke(main, ["--repo", REPO, "--local", local_repo])
         assert result.exit_code == 2
         assert "at the same time" in result.output
@@ -65,64 +65,64 @@ class TestInvalidInputs:
         [["-b", "develop"], ["-v", "v1.0.0"], ["-t", "ghp_token"]],
         ids=["branch", "tag", "token"],
     )
-    def test_opciones_remotas_con_local(self, runner, mock_assessment, local_repo, remote_opt):
+    def test_remote_options_with_local(self, runner, mock_assessment, local_repo, remote_opt):
         result = runner.invoke(main, ["--local", local_repo, *remote_opt])
         assert result.exit_code == 2
         assert "cannot be used with '--local'" in result.output
         mock_assessment.assert_not_called()
 
-    def test_branch_y_tag_a_la_vez(self, runner, mock_assessment):
+    def test_branch_and_tag_together(self, runner, mock_assessment):
         result = runner.invoke(main, ["--repo", REPO, "-b", "main", "-v", "v1.0"])
         assert result.exit_code == 2
         assert "'-b' and '-v'" in result.output
         mock_assessment.assert_not_called()
 
-    def test_local_ruta_inexistente(self, runner, mock_assessment, tmp_path):
-        result = runner.invoke(main, ["--local", str(tmp_path / "no_existe")])
+    def test_local_path_does_not_exist(self, runner, mock_assessment, tmp_path):
+        result = runner.invoke(main, ["--local", str(tmp_path / "does_not_exist")])
         assert result.exit_code == 2
         assert "does not exist" in result.output
         mock_assessment.assert_not_called()
 
-    def test_local_es_un_fichero(self, runner, mock_assessment, tmp_path):
-        f = tmp_path / "fichero.txt"
-        f.write_text("hola")
+    def test_local_is_a_file(self, runner, mock_assessment, tmp_path):
+        f = tmp_path / "file.txt"
+        f.write_text("hello")
         result = runner.invoke(main, ["--local", str(f)])
         assert result.exit_code == 2
         assert "is a file" in result.output
         mock_assessment.assert_not_called()
 
-    def test_metadata_inexistente(self, runner, mock_assessment, tmp_path):
+    def test_metadata_does_not_exist(self, runner, mock_assessment, tmp_path):
         result = runner.invoke(
             main, ["--repo", REPO, "--metadata", str(tmp_path / "nope.json")]
         )
         assert result.exit_code == 2
         mock_assessment.assert_not_called()
 
-    def test_metadata_es_un_directorio(self, runner, mock_assessment, tmp_path):
+    def test_metadata_is_a_directory(self, runner, mock_assessment, tmp_path):
         result = runner.invoke(main, ["--repo", REPO, "--metadata", str(tmp_path)])
         assert result.exit_code == 2
         assert "is a directory" in result.output
         mock_assessment.assert_not_called()
 
-    def test_opcion_desconocida(self, runner, mock_assessment):
-        result = runner.invoke(main, ["--repo", REPO, "--no-existe"])
+    def test_unknown_option(self, runner, mock_assessment):
+        result = runner.invoke(main, ["--repo", REPO, "--does-not-exist"])
         assert result.exit_code == 2
         mock_assessment.assert_not_called()
 
 
 # --------------------------------------------------------------------------- #
-# Combinaciones VÁLIDAS: llegan a start_assessment con los argumentos correctos
+# VALID combinations: reach start_assessment with the right arguments
 # --------------------------------------------------------------------------- #
 class TestValidInputs:
 
-    def test_repo_remoto_minimo(self, runner, mock_assessment):
+    def test_minimal_remote_repo(self, runner, mock_assessment):
         result = runner.invoke(main, ["--repo", REPO])
         assert result.exit_code == 0, result.output
         mock_assessment.assert_called_once_with(
             REPO, None, None, False, None, None, None, False, "remote"
         )
 
-    def test_repo_remoto_con_todas_las_opciones(self, runner, mock_assessment, tmp_path):
+    def test_remote_repo_with_all_options(self, runner, mock_assessment, tmp_path):
         md = tmp_path / "somef.json"
         md.write_text("{}")
         result = runner.invoke(
@@ -135,7 +135,7 @@ class TestValidInputs:
             REPO, "dev", None, True, "RSFC-01-1", str(md), "tok", True, "remote"
         )
 
-    def test_repo_con_tag(self, runner, mock_assessment):
+    def test_repo_with_tag(self, runner, mock_assessment):
         result = runner.invoke(main, ["--repo", REPO, "-v", "v2.0.0"])
         assert result.exit_code == 0
         assert mock_assessment.call_args.args[2] == "v2.0.0"
@@ -147,41 +147,41 @@ class TestValidInputs:
         assert args[0] == local_repo
         assert args[-1] == "local"
 
-    def test_se_quita_el_sufijo_git(self, runner, mock_assessment):
+    def test_git_suffix_is_removed(self, runner, mock_assessment):
         result = runner.invoke(main, ["--repo", REPO + ".git"])
         assert result.exit_code == 0
         assert mock_assessment.call_args.args[0] == REPO
 
-    def test_w3id_se_resuelve(self, runner, mock_assessment):
+    def test_w3id_is_resolved(self, runner, mock_assessment):
         with patch(
             "rsfc.utils.rsfc_helpers.resolve_w3id", return_value=REPO + ".git"
         ) as resolve:
-            result = runner.invoke(main, ["--repo", "https://w3id.org/mi-soft"])
+            result = runner.invoke(main, ["--repo", "https://w3id.org/my-software"])
         assert result.exit_code == 0
-        resolve.assert_called_once_with("https://w3id.org/mi-soft")
+        resolve.assert_called_once_with("https://w3id.org/my-software")
         assert mock_assessment.call_args.args[0] == REPO
 
 
 # --------------------------------------------------------------------------- #
-# Salida y errores del núcleo
+# Output and errors from the core
 # --------------------------------------------------------------------------- #
 class TestOutputAndErrors:
 
-    def test_guarda_el_json_y_muestra_la_tabla(self, runner, mock_assessment, isolated_cwd):
+    def test_saves_json_and_prints_table(self, runner, mock_assessment, isolated_cwd):
         result = runner.invoke(main, ["--repo", REPO])
         assert result.exit_code == 0
         out = isolated_cwd / "rsfc_output" / "rsfc_assessment.json"
         assert json.loads(out.read_text()) == FAKE_ASSESSMENT
         assert FAKE_TABLE in result.output
 
-    def test_sobrescribe_un_json_anterior(self, runner, mock_assessment, isolated_cwd):
+    def test_overwrites_previous_json(self, runner, mock_assessment, isolated_cwd):
         out_dir = isolated_cwd / "rsfc_output"
         out_dir.mkdir()
-        (out_dir / "rsfc_assessment.json").write_text('{"viejo": true}')
+        (out_dir / "rsfc_assessment.json").write_text('{"old": true}')
         runner.invoke(main, ["--repo", REPO])
         assert json.loads((out_dir / "rsfc_assessment.json").read_text()) == FAKE_ASSESSMENT
 
-    def test_rate_limit_sale_con_codigo_1(self, runner):
+    def test_rate_limit_exits_with_code_1(self, runner):
         with patch(
             "rsfc.rsfc_core.start_assessment",
             side_effect=GithubRateLimitExceeded("GitHub rate limit exceeded."),
@@ -190,7 +190,7 @@ class TestOutputAndErrors:
         assert result.exit_code == 1
         assert "rate limit" in result.output
         assert "token" in result.output.lower()
-        
+
     def test_repo_not_found_exits_without_traceback(self, runner):
         msg = "Repository 'https://github.com/o/nope' not found (HTTP 404)."
         with patch("rsfc.rsfc_core.start_assessment", side_effect=RepositoryNotFoundError(msg)):
@@ -202,20 +202,20 @@ class TestOutputAndErrors:
 
 
 # --------------------------------------------------------------------------- #
-# Huecos actuales en la validación (fallan hoy -> xfail).
-# Cuando se arreglen, pytest avisará (strict=True) para quitar la marca.
+# Current validation gaps (they fail today -> xfail).
+# Once fixed, pytest will flag it (strict=True) so the marker can be removed.
 # --------------------------------------------------------------------------- #
 class TestKnownGaps:
 
-    @pytest.mark.xfail(strict=True, reason="Si el w3id no se resuelve, main sigue con target=None")
-    def test_w3id_que_no_resuelve_se_rechaza(self, runner, mock_assessment):
+    @pytest.mark.xfail(strict=True, reason="If the w3id does not resolve, main carries on with target=None")
+    def test_unresolvable_w3id_is_rejected(self, runner, mock_assessment):
         with patch("rsfc.utils.rsfc_helpers.resolve_w3id", return_value=None):
-            result = runner.invoke(main, ["--repo", "https://w3id.org/roto"])
+            result = runner.invoke(main, ["--repo", "https://w3id.org/broken"])
         mock_assessment.assert_not_called()
         assert result.exit_code != 0
 
-    @pytest.mark.xfail(strict=True, reason="--repo no valida que sea una URL de GitHub/GitLab")
-    def test_repo_que_no_es_url_se_rechaza(self, runner, mock_assessment):
-        result = runner.invoke(main, ["--repo", "esto-no-es-una-url"])
+    @pytest.mark.xfail(strict=True, reason="--repo does not validate that it is a GitHub/GitLab URL")
+    def test_repo_that_is_not_a_url_is_rejected(self, runner, mock_assessment):
+        result = runner.invoke(main, ["--repo", "this-is-not-a-url"])
         mock_assessment.assert_not_called()
         assert result.exit_code == 2
