@@ -2,6 +2,7 @@ rsfc_env/
 rsfc_output/
 test_env/
 build/
+doc/
 dist/
 outputs/
 pruebas/

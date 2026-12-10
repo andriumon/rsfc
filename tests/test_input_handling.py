@@ -333,9 +333,7 @@ class TestTestIdInput:
         with pytest.raises(GithubRateLimitExceeded):
             RSFCEvaluator(self._context()).assess_indicators("RSFC-BOOM")
 
-    @pytest.mark.xfail(strict=True,
-                       reason="An exception in one check silently aborts ALL the following ones")
-    def test_error_in_one_check_does_not_silence_the_rest(self, monkeypatch):
+    def test_error_in_one_check_does_not_silence_the_rest(self, monkeypatch, capsys):
         from rsfc.utils.registry import test_registry
 
         def boom(somef_data):
@@ -343,12 +341,30 @@ class TestTestIdInput:
 
         monkeypatch.setitem(test_registry._registry, "RSFC-BOOM",
                             {"func": boom, "args": ["somef_data"]})
-        ev = RSFCEvaluator(self._context(evaluated_tests=["RSFC-BOOM", "RSFC-08-1"]))
+        ev = RSFCEvaluator(self._context(evaluated_tests=["RSFC-08-1", "RSFC-BOOM", "RSFC-08-2"]))
         ev.assess_indicators()
-        assert "RSFC-08-1" in [r["test_id"] for r in ev.get_results()]
+        assert [r["test_id"] for r in ev.get_results()] == ["RSFC-08-1", "RSFC-08-2"]
+        out = capsys.readouterr().out
+        assert "Error at test RSFC-BOOM: KeyError" in out
+        assert "unexpected SOMEF data" in out
 
-    @pytest.mark.xfail(strict=True,
-                       reason="In local mode, --id of a remote-only test (gh_data=None) is lost without warning")
+    @pytest.mark.parametrize("exc_class", ["GithubRateLimitExceeded", "RepositoryNotFoundError"])
+    def test_rsfc_errors_inside_a_check_stop_the_assessment(self, monkeypatch, exc_class):
+        from rsfc.utils import exceptions
+        from rsfc.utils.registry import test_registry
+        exc = getattr(exceptions, exc_class)
+
+        def boom(somef_data):
+            raise exc("stop everything")
+
+        monkeypatch.setitem(test_registry._registry, "RSFC-BOOM",
+                            {"func": boom, "args": ["somef_data"]})
+        ev = RSFCEvaluator(self._context(evaluated_tests=["RSFC-BOOM", "RSFC-08-1"]))
+        with pytest.raises(exc, match="stop everything"):
+            ev.assess_indicators()
+        assert ev.get_results() == []  # the following checks are not run
+
+    
     def test_remote_id_in_local_mode_warns(self, capsys):
         ev = RSFCEvaluator(self._context(gh_data=None))
         ev.assess_indicators("RSFC-04-5")
