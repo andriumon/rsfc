@@ -1,6 +1,12 @@
 #Zenodo Regex
 
 REGEX_ZENODO_BADGE = r'https://zenodo\.org/badge/latestdoi/\d+'
+ZENODO_API_BASE = "https://zenodo.org/api"
+REGEX_ZENODO_RECORD_ID = r'(?:10\.5281/zenodo\.|zenodo\.org/records?/)(\d+)'
+REGEX_ZENODO_REPOSITORY = (
+    r'(https?://(?:github\.com|gitlab\.com)/[^/\s]+/[^/\s#?]+)'
+    r'(?:/(?:-/)?tree/([^/\s#?]+))?'
+)
 REGEX_DOI_URL = r'https://doi\.org/\S+'
 
 #Software Heritage Regex

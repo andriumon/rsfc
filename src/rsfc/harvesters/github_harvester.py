@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import urllib
 import yaml
 from rsfc.utils import constants
-from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundError
+from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundError, UnsupportedRepositoryError
 
 def _is_gitlab_instance(host, timeout=10):
     # Check if this is a gitlab instance
@@ -22,7 +22,7 @@ def detect_repo_type(repo_url):
         return constants.REPO_TYPES[0]                      # "GITHUB"
     if "gitlab" in host or _is_gitlab_instance(host):
         return constants.REPO_TYPES[1]                      # "GITLAB"
-    raise ValueError(
+    raise UnsupportedRepositoryError(
         f"Unsupported or undetectable forge for host '{host}' "
         f"(only GitHub and GitLab, including self-hosted, are supported)."
     )

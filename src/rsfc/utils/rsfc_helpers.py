@@ -195,13 +195,14 @@ def remove_git_from_url(url):
 
     return url
 
+def is_zenodo_url(value):
 
+    if not value:
+        return False
+    return re.search(constants.REGEX_ZENODO_RECORD_ID, value, re.IGNORECASE) is not None
 
 def is_valid_repo_url(url):
-    """
-    Structural check only (no network): an http(s) URL with a host and at least
-    owner/repo in the path. Whether the host is GitHub/GitLab is decided later.
-    """
+
     if not url:
         return False
     parsed = urlparse(url)

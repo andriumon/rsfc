@@ -4,7 +4,7 @@ import sys
 import click
 
 @click.command(help="RSFC - EVERSE Research Software Fairness Checks")
-@click.option('--repo', help="URL of the Github/Gitlab repository to be analyzed")
+@click.option('--repo', help="URL of the Github/Gitlab repository to be analyzed, or a Zenodo DOI/record URL (10.5281/zenodo.X, https://doi.org/10.5281/zenodo.X, https://zenodo.org/records/X) whose linked repository will be analyzed")
 @click.option('--local', type=click.Path(exists=True, file_okay=False), help="Local path of the repository to be analyzed")
 @click.option('-b', help="Name of the repo branch to analyze. By default main/master")
 @click.option('-v', help="Tag of the release to analyze. By default latest release.")
@@ -44,9 +44,11 @@ def main(repo, local, b, v, ftr, id, metadata, t, s):
     click.echo("Making preparations...")
     
     from rsfc.rsfc_core import start_assessment
-    from rsfc.utils.rsfc_helpers import resolve_w3id, remove_git_from_url, is_valid_repo_url
-    from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundError
+    from rsfc.utils.rsfc_helpers import resolve_w3id, remove_git_from_url, is_valid_repo_url, is_zenodo_url
+    from rsfc.utils.exceptions import GithubRateLimitExceeded, RSFCError, ZenodoRecordError
+    from rsfc.harvesters.zenodo_harvester import ZenodoHarvester
     
+    doi_url = None
     if repo:
         click.echo("Checking if url is w3id")
         target = resolve_w3id(repo)
@@ -55,24 +57,41 @@ def main(repo, local, b, v, ftr, id, metadata, t, s):
                 f"\nERROR: Could not resolve w3id '{repo}'. Check the URL and your connection.",
                 fg="red"), err=True)
             sys.exit(1)
-        target = remove_git_from_url(target)
-        if not is_valid_repo_url(target):
-            raise click.UsageError(
-                f"'--repo' must be a repository URL such as https://github.com/owner/repo (got '{target}')."
-            )
+
+        if is_zenodo_url(target):
+            # Zenodo DOI or record: analyze the repository linked in the record
+            click.echo("Retrieving Zenodo record")
+            try:
+                record = ZenodoHarvester(target)
+            except ZenodoRecordError as e:
+                click.echo(click.style(f"\nERROR: {e}", fg="red"), err=True)
+                sys.exit(1)
+            target = record.repository_url
+            doi_url = record.doi_url
+            # Same as SOMEF: analyze the release in the record unless -b or -v is given
+            if not b and not v:
+                v = record.tag
+            click.echo(f"Zenodo record points to {target}" + (f" (tag {v})" if v else ""))
+        else:
+            target = remove_git_from_url(target)
+            if not is_valid_repo_url(target):
+                raise click.UsageError(
+                    "'--repo' must be a repository URL such as https://github.com/owner/repo "
+                    f"or a Zenodo DOI such as 10.5281/zenodo.X (got '{target}')."
+                )
         mode = "remote"
     else:
         target = local
         mode = "local"
     
     try:
-        rsfc_asmt, table = start_assessment(target, b, v, ftr, id, metadata, t, s, mode)
+        rsfc_asmt, table = start_assessment(target, b, v, ftr, id, metadata, t, s, mode, doi_url)
         
     except GithubRateLimitExceeded as e:
         click.echo(click.style(f"\nERROR: {e}", fg="red"), err=True)
         click.echo("If you want to keep using RSFC, please use a Github token. More information available in this project's README file.")
         sys.exit(1)
-    except RepositoryNotFoundError as e:
+    except RSFCError as e:
         click.echo(click.style(f"\nERROR: {e}", fg="red"), err=True)
         sys.exit(1)
     
