@@ -26,8 +26,7 @@ def main(repo, local, b, v, ftr, id, metadata, t, s):
 
     if b and v:
         raise click.UsageError("You can't use '-b' and '-v' at the same time.")
-    
-    
+
     if id is not None:
         from rsfc.utils.registry import test_registry
         import rsfc.rsfc_checks  # noqa: F401  (registers the checks)
@@ -35,17 +34,32 @@ def main(repo, local, b, v, ftr, id, metadata, t, s):
             raise click.UsageError(
                 f"Unknown test id '{id}'. Valid ids: {', '.join(test_registry.get_test_ids())}"
             )
+        if local:
+            from rsfc.utils.constants import LOCAL_EXEC_TESTS
+            if id not in LOCAL_EXEC_TESTS:
+                raise click.UsageError(
+                    f"Test '{id}' is only available for remote repositories ('--repo')."
+                )
 
     click.echo("Making preparations...")
     
     from rsfc.rsfc_core import start_assessment
-    from rsfc.utils.rsfc_helpers import resolve_w3id, remove_git_from_url
+    from rsfc.utils.rsfc_helpers import resolve_w3id, remove_git_from_url, is_valid_repo_url
     from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundError
     
     if repo:
         click.echo("Checking if url is w3id")
         target = resolve_w3id(repo)
+        if target is None:
+            click.echo(click.style(
+                f"\nERROR: Could not resolve w3id '{repo}'. Check the URL and your connection.",
+                fg="red"), err=True)
+            sys.exit(1)
         target = remove_git_from_url(target)
+        if not is_valid_repo_url(target):
+            raise click.UsageError(
+                f"'--repo' must be a repository URL such as https://github.com/owner/repo (got '{target}')."
+            )
         mode = "remote"
     else:
         target = local

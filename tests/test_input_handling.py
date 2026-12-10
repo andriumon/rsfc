@@ -114,6 +114,20 @@ class TestUrlHelpers:
     def test_remove_git_from_url(self, url, expected):
         assert rsfc_helpers.remove_git_from_url(url) == expected
 
+    @pytest.mark.parametrize("url,expected", [
+        ("https://github.com/o/r", True),
+        ("http://gitlab.com/g/sub/p", True),
+        ("https://github.com/o/r/", True),
+        ("https://github.com/o", False),
+        ("github.com/o/r", False),
+        ("ftp://github.com/o/r", False),
+        ("not a url", False),
+        ("", False),
+        (None, False),
+    ])
+    def test_is_valid_repo_url(self, url, expected):
+        assert rsfc_helpers.is_valid_repo_url(url) is expected
+
     def test_resolve_w3id_ignores_regular_urls(self):
         with patch.object(rsfc_helpers.requests, "get") as get:
             assert rsfc_helpers.resolve_w3id("https://github.com/o/r") == "https://github.com/o/r"

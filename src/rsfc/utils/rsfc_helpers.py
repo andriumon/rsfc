@@ -6,6 +6,7 @@ import requests
 from rsfc.utils import constants
 import requests
 from requests.exceptions import RequestException
+from urllib.parse import urlparse
 
 def decode_github_content(content_json):
     encoded_content = content_json.get('content', '')
@@ -193,6 +194,19 @@ def remove_git_from_url(url):
         return url[:-4]
 
     return url
+
+
+
+def is_valid_repo_url(url):
+    """
+    Structural check only (no network): an http(s) URL with a host and at least
+    owner/repo in the path. Whether the host is GitHub/GitLab is decided later.
+    """
+    if not url:
+        return False
+    parsed = urlparse(url)
+    segments = [part for part in parsed.path.split("/") if part]
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc) and len(segments) >= 2
 
 def generate_badge(checks):
     

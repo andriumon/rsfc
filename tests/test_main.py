@@ -13,11 +13,15 @@ import pytest
 from click.testing import CliRunner
 
 from rsfc.main import main
+from rsfc.utils import constants
 from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundError
 
 REPO = "https://github.com/owner/repo"
 FAKE_ASSESSMENT = {"checks": [{"test_id": "RSFC-01-1", "output": "true"}]}
 FAKE_TABLE = "+---- table ----+"
+
+# Every test that exists in remote mode but not in local mode
+REMOTE_ONLY_TESTS = sorted(set(constants.REMOTE_EXEC_TESTS) - set(constants.LOCAL_EXEC_TESTS))
 
 
 @pytest.fixture
@@ -112,6 +116,34 @@ class TestInvalidInputs:
         assert "RSFC-01-1" in result.output  # lists the valid ids
         mock_assessment.assert_not_called()
 
+    @pytest.mark.parametrize("test_id", REMOTE_ONLY_TESTS)
+    def test_remote_only_id_with_local(self, runner, mock_assessment, local_repo, test_id):
+        result = runner.invoke(main, ["--local", local_repo, "--id", test_id])
+        assert result.exit_code == 2
+        assert f"Test '{test_id}' is only available for remote repositories" in result.output
+        mock_assessment.assert_not_called()
+
+    @pytest.mark.parametrize("repo", [
+        "this-is-not-a-url",
+        "github.com/owner/repo",          # no scheme
+        "ftp://github.com/owner/repo",    # wrong scheme
+        "https://github.com/owner",       # no repo name
+        "https://github.com/",
+        "https://",
+    ])
+    def test_repo_that_is_not_a_repo_url(self, runner, mock_assessment, repo):
+        result = runner.invoke(main, ["--repo", repo])
+        assert result.exit_code == 2
+        assert "'--repo' must be a repository URL" in result.output
+        mock_assessment.assert_not_called()
+
+    def test_w3id_that_resolves_to_a_non_repo_url(self, runner, mock_assessment):
+        with patch("rsfc.utils.rsfc_helpers.resolve_w3id", return_value="https://example.org/"):
+            result = runner.invoke(main, ["--repo", "https://w3id.org/my-software"])
+        assert result.exit_code == 2
+        assert "got 'https://example.org/'" in result.output  # shows the resolved URL
+        mock_assessment.assert_not_called()
+
     def test_unknown_option(self, runner, mock_assessment):
         result = runner.invoke(main, ["--repo", REPO, "--does-not-exist"])
         assert result.exit_code == 2
@@ -154,6 +186,22 @@ class TestValidInputs:
         args = mock_assessment.call_args.args
         assert args[0] == local_repo
         assert args[-1] == "local"
+
+    def test_local_with_local_test_id(self, runner, mock_assessment, local_repo):
+        result = runner.invoke(main, ["--local", local_repo, "--id", "RSFC-08-1"])
+        assert result.exit_code == 0, result.output
+        assert mock_assessment.call_args.args[4] == "RSFC-08-1"
+
+    @pytest.mark.parametrize("repo", [
+        "http://github.com/owner/repo",
+        "https://github.com/owner/repo/",
+        "https://gitlab.com/group/sub/project",
+        "https://code.myuni.org/group/project",   # self-hosted GitLab
+    ])
+    def test_valid_repo_urls(self, runner, mock_assessment, repo):
+        result = runner.invoke(main, ["--repo", repo])
+        assert result.exit_code == 0, result.output
+        mock_assessment.assert_called_once()
 
     def test_git_suffix_is_removed(self, runner, mock_assessment):
         result = runner.invoke(main, ["--repo", REPO + ".git"])
@@ -208,22 +256,10 @@ class TestOutputAndErrors:
         assert "Traceback" not in result.output
         assert isinstance(result.exception, SystemExit)  # controlled exit, not an uncaught exception
 
-
-# --------------------------------------------------------------------------- #
-# Current validation gaps (they fail today -> xfail).
-# Once fixed, pytest will flag it (strict=True) so the marker can be removed.
-# --------------------------------------------------------------------------- #
-class TestKnownGaps:
-
-    @pytest.mark.xfail(strict=True, reason="If the w3id does not resolve, main carries on with target=None")
     def test_unresolvable_w3id_is_rejected(self, runner, mock_assessment):
         with patch("rsfc.utils.rsfc_helpers.resolve_w3id", return_value=None):
             result = runner.invoke(main, ["--repo", "https://w3id.org/broken"])
         mock_assessment.assert_not_called()
-        assert result.exit_code != 0
-
-    @pytest.mark.xfail(strict=True, reason="--repo does not validate that it is a GitHub/GitLab URL")
-    def test_repo_that_is_not_a_url_is_rejected(self, runner, mock_assessment):
-        result = runner.invoke(main, ["--repo", "this-is-not-a-url"])
-        mock_assessment.assert_not_called()
-        assert result.exit_code == 2
+        assert result.exit_code == 1
+        assert "Could not resolve w3id 'https://w3id.org/broken'" in result.output
+        assert "Traceback" not in result.output
