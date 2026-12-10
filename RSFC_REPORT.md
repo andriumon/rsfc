@@ -1,12 +1,12 @@
 # Quality Assessment for rsfc 0.2.2
 
-An automated assessment of the rsfc tool based on the EVERSE software quality indicators, run on 2026-12-09.
+An automated assessment of the rsfc tool based on the EVERSE software quality indicators, run on 2026-12-10.
 
 ## General Information
 
 - **Software:** rsfc
 - **Repository:** https://github.com/oeg-upm/rsfc
-- **Assessment date:** 2026-12-09T07:16:12Z
+- **Assessment date:** 2026-12-10T12:56:36Z
 - **Total checks:** 43
 
 ## Summary
@@ -602,10 +602,10 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for a file named 'LICENSE' or 'LICENSE.md' in the root of the repository.
 - **Evidence:** A license was found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/CITATION.cff
 	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/CITATION.cff
 	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/LICENSE
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json
 - **Suggestions:** N/A
 
 <a id="software_has_license-https---w3id-org-rsfc-test-rsfc-15-2"></a>
@@ -691,7 +691,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Checks if the software repository has a commits history
 - **Evidence:** A commit history was found in:
-	- https://api.github.com/repos/oeg-upm/rsfc/commits?sha=main&since=2026-09-10T07:15:58.442812+00:00&per_page=100
+	- https://api.github.com/repos/oeg-upm/rsfc/commits?sha=main&since=2026-09-11T12:56:19.564808+00:00&per_page=100
 - **Suggestions:** N/A
 
 <a id="version_control_use-https---w3id-org-rsfc-test-rsfc-17-3"></a>
