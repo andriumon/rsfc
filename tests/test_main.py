@@ -14,7 +14,8 @@ from click.testing import CliRunner
 
 from rsfc.main import main
 from rsfc.utils import constants
-from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundError
+from rsfc.utils.exceptions import GithubRateLimitExceeded, RepositoryNotFoundError, UnsupportedRepositoryError, ZenodoRecordError
+from types import SimpleNamespace
 
 REPO = "https://github.com/owner/repo"
 FAKE_ASSESSMENT = {"checks": [{"test_id": "RSFC-01-1", "output": "true"}]}
@@ -22,6 +23,8 @@ FAKE_TABLE = "+---- table ----+"
 
 # Every test that exists in remote mode but not in local mode
 REMOTE_ONLY_TESTS = sorted(set(constants.REMOTE_EXEC_TESTS) - set(constants.LOCAL_EXEC_TESTS))
+
+DOI_URL = "https://doi.org/10.5281/zenodo.123"
 
 
 @pytest.fixture
@@ -159,7 +162,7 @@ class TestValidInputs:
         result = runner.invoke(main, ["--repo", REPO])
         assert result.exit_code == 0, result.output
         mock_assessment.assert_called_once_with(
-            REPO, None, None, False, None, None, None, False, "remote"
+            REPO, None, None, False, None, None, None, False, "remote", None
         )
 
     def test_remote_repo_with_all_options(self, runner, mock_assessment, tmp_path):
@@ -172,7 +175,7 @@ class TestValidInputs:
         )
         assert result.exit_code == 0, result.output
         mock_assessment.assert_called_once_with(
-            REPO, "dev", None, True, "RSFC-01-1", str(md), "tok", True, "remote"
+            REPO, "dev", None, True, "RSFC-01-1", str(md), "tok", True, "remote", None
         )
 
     def test_repo_with_tag(self, runner, mock_assessment):
@@ -185,7 +188,8 @@ class TestValidInputs:
         assert result.exit_code == 0, result.output
         args = mock_assessment.call_args.args
         assert args[0] == local_repo
-        assert args[-1] == "local"
+        assert args[8] == "local"
+        assert args[9] is None
 
     def test_local_with_local_test_id(self, runner, mock_assessment, local_repo):
         result = runner.invoke(main, ["--local", local_repo, "--id", "RSFC-08-1"])
@@ -255,6 +259,15 @@ class TestOutputAndErrors:
         assert msg in result.output
         assert "Traceback" not in result.output
         assert isinstance(result.exception, SystemExit)  # controlled exit, not an uncaught exception
+        
+    def test_unsupported_forge_exits_without_traceback(self, runner):
+        msg = "Unsupported or undetectable forge for host 'bitbucket.org'"
+        with patch("rsfc.rsfc_core.start_assessment", side_effect=UnsupportedRepositoryError(msg)):
+            result = runner.invoke(main, ["--repo", "https://bitbucket.org/owner/repo"])
+        assert result.exit_code == 1
+        assert msg in result.output
+        assert "Traceback" not in result.output
+        assert isinstance(result.exception, SystemExit)
 
     def test_unresolvable_w3id_is_rejected(self, runner, mock_assessment):
         with patch("rsfc.utils.rsfc_helpers.resolve_w3id", return_value=None):
@@ -263,3 +276,78 @@ class TestOutputAndErrors:
         assert result.exit_code == 1
         assert "Could not resolve w3id 'https://w3id.org/broken'" in result.output
         assert "Traceback" not in result.output
+
+
+@pytest.fixture
+def mock_zenodo():
+    """Mock the Zenodo lookup: the record points to REPO at tag v1.0.0."""
+    record = SimpleNamespace(repository_url=REPO, tag="v1.0.0", doi_url=DOI_URL)
+    with patch("rsfc.harvesters.zenodo_harvester.ZenodoHarvester", return_value=record) as m:
+        yield m
+
+
+class TestZenodoInput:
+
+    @pytest.mark.parametrize("zenodo", [
+        "10.5281/zenodo.123",
+        "https://doi.org/10.5281/zenodo.123",
+        "https://zenodo.org/records/123",
+        "https://zenodo.org/record/123",
+    ])
+    def test_zenodo_input_analyzes_the_linked_repo_and_tag(self, runner, mock_assessment,
+                                                           mock_zenodo, zenodo):
+        result = runner.invoke(main, ["--repo", zenodo, "-t", "tok"])
+        assert result.exit_code == 0, result.output
+        mock_zenodo.assert_called_once_with(zenodo)
+        mock_assessment.assert_called_once_with(
+            REPO, None, "v1.0.0", False, None, None, "tok", False, "remote", DOI_URL
+        )
+        assert f"Zenodo record points to {REPO} (tag v1.0.0)" in result.output
+
+    def test_regular_repo_does_not_query_zenodo(self, runner, mock_assessment, mock_zenodo):
+        result = runner.invoke(main, ["--repo", REPO])
+        assert result.exit_code == 0, result.output
+        mock_zenodo.assert_not_called()
+        assert mock_assessment.call_args.args[9] is None  # no DOI
+
+    def test_w3id_that_resolves_to_zenodo(self, runner, mock_assessment, mock_zenodo):
+        with patch("rsfc.utils.rsfc_helpers.resolve_w3id",
+                   return_value="https://zenodo.org/records/123"):
+            result = runner.invoke(main, ["--repo", "https://w3id.org/my-software"])
+        assert result.exit_code == 0, result.output
+        mock_zenodo.assert_called_once_with("https://zenodo.org/records/123")
+        assert mock_assessment.call_args.args[0] == REPO
+
+    @pytest.mark.parametrize("opt,branch,tag", [
+        (["-b", "dev"], "dev", None),
+        (["-v", "v2.0.0"], None, "v2.0.0"),
+    ], ids=["branch", "tag"])
+    def test_branch_or_tag_override_the_record_tag(self, runner, mock_assessment, mock_zenodo,
+                                                   opt, branch, tag):
+        result = runner.invoke(main, ["--repo", "10.5281/zenodo.123", *opt])
+        assert result.exit_code == 0, result.output
+        args = mock_assessment.call_args.args
+        assert (args[1], args[2]) == (branch, tag)
+
+    def test_record_without_tag(self, runner, mock_assessment, mock_zenodo):
+        mock_zenodo.return_value.tag = None
+        result = runner.invoke(main, ["--repo", "10.5281/zenodo.123"])
+        assert result.exit_code == 0, result.output
+        assert mock_assessment.call_args.args[2] is None
+        assert "(tag" not in result.output
+
+    def test_zenodo_error_exits_without_traceback(self, runner, mock_assessment):
+        msg = "No GitHub/GitLab repository found in the Zenodo record '10.5281/zenodo.123'."
+        with patch("rsfc.harvesters.zenodo_harvester.ZenodoHarvester",
+                   side_effect=ZenodoRecordError(msg)):
+            result = runner.invoke(main, ["--repo", "10.5281/zenodo.123"])
+        assert result.exit_code == 1
+        assert msg in result.output
+        assert "Traceback" not in result.output
+        mock_assessment.assert_not_called()
+
+    def test_zenodo_input_with_local(self, runner, mock_assessment, mock_zenodo, local_repo):
+        result = runner.invoke(main, ["--repo", "10.5281/zenodo.123", "--local", local_repo])
+        assert result.exit_code == 2
+        assert "at the same time" in result.output
+        mock_zenodo.assert_not_called()

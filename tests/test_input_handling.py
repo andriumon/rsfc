@@ -56,6 +56,15 @@ class TestDetectRepoType:
         with patch.object(gh.requests, "get", return_value=response_factory(status)):
             with pytest.raises(ValueError, match="Unsupported"):
                 gh.detect_repo_type("https://bitbucket.org/o/r")
+                
+    def test_unsupported_forge_error_type(self, response_factory):
+        from rsfc.utils.exceptions import RSFCError, UnsupportedRepositoryError
+        with patch.object(gh.requests, "get", return_value=response_factory(404)):
+            with pytest.raises(UnsupportedRepositoryError, match="bitbucket.org") as exc_info:
+                gh.detect_repo_type("https://bitbucket.org/o/r")
+        # Caught by main as an RSFCError, and still a ValueError for older handlers
+        assert isinstance(exc_info.value, RSFCError)
+        assert isinstance(exc_info.value, ValueError)
 
     def test_unreachable_host(self):
         with patch.object(gh.requests, "get", side_effect=requests.ConnectionError):
@@ -113,6 +122,21 @@ class TestUrlHelpers:
     ])
     def test_remove_git_from_url(self, url, expected):
         assert rsfc_helpers.remove_git_from_url(url) == expected
+        
+    @pytest.mark.parametrize("value,expected", [
+        ("10.5281/zenodo.123", True),
+        ("https://doi.org/10.5281/zenodo.123", True),
+        ("https://zenodo.org/records/123", True),
+        ("https://zenodo.org/record/123", True),
+        ("DOI: 10.5281/ZENODO.123", True),
+        ("https://github.com/o/r", False),
+        ("https://doi.org/10.1000/xyz", False),     # DOI, but not from Zenodo
+        ("https://zenodo.org/communities/abc", False),
+        ("", False),
+        (None, False),
+    ])
+    def test_is_zenodo_url(self, value, expected):
+        assert rsfc_helpers.is_zenodo_url(value) is expected
 
     @pytest.mark.parametrize("url,expected", [
         ("https://github.com/o/r", True),
@@ -249,6 +273,22 @@ class TestExecutionMode:
         ExecutionContext("https://github.com/o/r", None, "v1", None, None, False, "remote")
         kwargs = somef.call_args.args[0]
         assert kwargs["tag"] == "v1" and "branch" not in kwargs
+        
+    def test_remote_mode_with_doi(self, no_harvesters):
+        somef, ghh = no_harvesters
+        doi = "https://doi.org/10.5281/zenodo.123"
+        ctx = ExecutionContext("https://github.com/o/r", None, "v1", None, None, False, "remote", doi)
+        ghh.assert_called_once_with("https://github.com/o/r", None, "v1", None)
+        kwargs = somef.call_args.args[0]
+        # SOMEF refuses doi combined with repo_url, so only the DOI is passed
+        assert kwargs["doi"] == doi and "repo_url" not in kwargs
+        assert kwargs["tag"] == "v1"
+        assert ctx.get_context()["sw_id"] == doi
+
+    def test_without_doi_there_is_no_sw_id(self, no_harvesters):
+        ctx = ExecutionContext("https://github.com/o/r", None, None, None, None, False, "remote")
+        assert "doi" not in no_harvesters[0].call_args.args[0]
+        assert ctx.get_context()["sw_id"] is None
 
     def test_local_mode(self, no_harvesters, tmp_path):
         somef, ghh = no_harvesters

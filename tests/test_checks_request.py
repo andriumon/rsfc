@@ -62,6 +62,28 @@ class TestRSFC_01_1:
             check_assert(self.run(data), "RSFC-01-1", "false")
         get.assert_not_called()
 
+    @pytest.mark.parametrize("order", ["readme_first", "zenodo_first"])
+    def test_readme_identifier_is_not_overwritten(self, somef_identifier, response_factory,
+                                                  check_assert, order):
+        """With a Zenodo input, SOMEF adds the record's DOI (source = Zenodo) to the
+        identifiers. It must not overwrite the result of the README identifier."""
+        readme = somef_identifier("https://doi.org/10.5281/zenodo.1")
+        zenodo = somef_identifier("https://doi.org/10.5281/zenodo.2",
+                                  source="https://zenodo.org/records/2")
+        ids = [readme, zenodo] if order == "readme_first" else [zenodo, readme]
+        with patch.object(frsm_01.requests, "get", return_value=response_factory(200)) as get:
+            check_assert(self.run({"identifier": ids}), "RSFC-01-1", "true")
+        get.assert_called_once_with("https://doi.org/10.5281/zenodo.1",
+                                    allow_redirects=True, timeout=10, stream=True)
+
+    def test_only_the_first_readme_identifier_is_evaluated(self, somef_identifier,
+                                                         response_factory, check_assert):
+        ids = [somef_identifier("https://doi.org/10.1/first"),
+               somef_identifier("https://doi.org/10.1/second")]
+        with patch.object(frsm_01.requests, "get", return_value=response_factory(404)) as get:
+            check_assert(self.run({"identifier": ids}), "RSFC-01-1", "false")
+        get.assert_called_once()
+
     def test_no_identifier(self, check_assert):
         check_assert(self.run({}), "RSFC-01-1", "false")
 
