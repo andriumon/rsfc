@@ -61,6 +61,7 @@ def id_presence_and_resolves(somef_data):
                     output = "false"
                     evidence = constants.EVIDENCE_ID_NOT_URL.format(id=identifier)
                     suggest = constants.SUGGEST_IDENTIFIER_NOT_HTTP
+                break
 
     check = ch.Check(
         constants.INDICATORS_DICT["persistent_and_unique_identifier"],
