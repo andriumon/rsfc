@@ -1,0 +1,73 @@
+# Builds the RSFC Docker image and pushes it to Docker Hub when a release is published.
+# Configure in Settings > Secrets and variables > Actions:
+#   Secret   DOCKERHUB_TOKEN     Docker Hub access token with "Read & Write" permission
+#   Variable DOCKERHUB_USERNAME  Docker Hub user that pushes the image
+#   Variable DOCKERHUB_IMAGE     (optional) image name, e.g. "oegupm/rsfc". Defaults to <DOCKERHUB_USERNAME>/rsfc
+
+name: Publish RSFC image to Docker Hub
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ${{ vars.DOCKERHUB_IMAGE || format('{0}/rsfc', vars.DOCKERHUB_USERNAME) }}
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Image tags from the release tag. For release "v0.2.3": 0.2.3, 0.2, v0.2.3 and latest
+      # (latest is skipped for pre-releases such as v0.3.0-rc1).
+      # When run by hand (workflow_dispatch) the image is tagged with the branch name instead.
+      - name: Extract image tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=ref,event=tag
+            type=ref,event=branch
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Build once and load it locally to check that the image actually starts
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: rsfc-smoke-test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test
+        run: docker run --rm rsfc-smoke-test --help
+
+      # Same build (taken from the cache) pushed with the real tags
+      - name: Push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha

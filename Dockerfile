@@ -13,10 +13,12 @@ ENV PATH="/root/.local/bin:$PATH"
 
 WORKDIR /rsfc
 
-RUN git clone https://github.com/oeg-upm/rsfc.git .
-
+# Dependencies first, so this layer is reused while pyproject.toml/poetry.lock don't change
+COPY pyproject.toml poetry.lock README.md ./
 RUN poetry install --no-root
 
+# Code from the build context: your local checkout, a git URL or the release in CI
+COPY . .
 RUN poetry run pip install .
 
 RUN poetry run python -m nltk.downloader wordnet
