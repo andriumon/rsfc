@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/993095977.svg)](https://doi.org/10.5281/zenodo.16531481) [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![PyPI](https://img.shields.io/pypi/v/rsfc?label=PyPI)](https://pypi.org/project/rsfc/) [![RSFC_Coverage](https://img.shields.io/badge/rsfc-coverage_79%25-green)](./RSFC_REPORT.md)
+[![DOI](https://zenodo.org/badge/993095977.svg)](https://doi.org/10.5281/zenodo.16531481) [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![PyPI](https://img.shields.io/pypi/v/rsfc?label=PyPI)](https://pypi.org/project/rsfc/) [![RSFC_Coverage](https://img.shields.io/badge/rsfc-coverage_86%25-green)](./RSFC_REPORT.md)
 
 
 # Research Software FAIRness Checks (RSFC)
@@ -18,10 +18,10 @@ Given a repository URL, RSFC will perform a series of checks based on a list of 
 - repository_workflows
 - version_control_use
 - requirements_specified
-- software_documentation
+- software_has_documentation
 - persistent_and_unique_identifier
 - descriptive_metadata
-- software_tests
+- software_has_tests
 - archived_in_software_heritage
 - archived_in_scholarly_repository
 - versioning_standards_use
@@ -99,7 +99,7 @@ Remote and Local execution modes have different test lists due to ability/inabil
 
 ## Requirements
 
-Python 3.10.8 or higher
+Python >=3.11, <3.14
 
 Dependencies are available in the requirements.txt or pyproject.toml file located in the root of the repository
 
@@ -170,13 +170,7 @@ poetry run rsfc --help
 
 ## Usage
 
-Before anything, RSFC uses SOMEF internally. If this is your first time working with somef, you should run the following command in the root directory of the project:
-
-```
-somef configure -a
-```
-
-Now, you can use the package by running if you activated the poetry env
+You can use the package by running if you activated the poetry env
 
 ```
 rsfc --repo <repo_url>
@@ -216,7 +210,11 @@ Usage: rsfc [OPTIONS]
   RSFC - EVERSE Research Software Fairness Checks
 
 Options:
-  --repo TEXT        URL of the Github/Gitlab repository to be analyzed
+  --repo TEXT        URL of the Github/Gitlab repository to be analyzed, or a
+                     Zenodo DOI/record URL (10.5281/zenodo.X,
+                     https://doi.org/10.5281/zenodo.X,
+                     https://zenodo.org/records/X) whose linked repository
+                     will be analyzed
   --local DIRECTORY  Local path of the repository to be analyzed
   -b TEXT            Name of the repo branch to analyze. By default
                      main/master
@@ -235,7 +233,7 @@ Below the output table you will find a README badge that states what the total F
 
 ### How is the coverage calculated?
 
-The coverage is simply the rounded average percentage of the total tests passed. For example, if you passed 20 tests, the coverage will be (20/33)*100 = 61%
+The coverage is simply the rounded average percentage of the total tests passed. For example, if you passed 20 tests, the coverage will be (20/43)*100 = 61%
 
 ## Docker installation
 
@@ -272,7 +270,7 @@ There are two key workflows:
   No additional inputs are required because the repository context is automatically passed by the `call`. 
   This workflow can be triggered manually (`workflow_dispatch`) or automatically (e.g., on `push` events).
   - **Secrets**:  
-  - `RSFC_TOKEN` is optional but recommended if you plan to run multiple analyses or expect heavy usage. It allows RSFC to access private repositories and avoid rate limits. 
+  - `RSFC_TOKEN` is optional but recommended if you plan to run multiple analyses or expect heavy usage. It allows RSFC to access private repositories and avoid rate limits.
 
 
 ## Usage
