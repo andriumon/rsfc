@@ -1,18 +1,18 @@
-# Quality Assessment for rsfc 0.2.2
+# Quality Assessment for rsfc 0.2.3
 
-An automated assessment of the rsfc tool based on the EVERSE software quality indicators, run on 2026-12-11.
+An automated assessment of the rsfc tool based on the EVERSE software quality indicators, run on 2026-12-14.
 
 ## General Information
 
 - **Software:** rsfc
 - **Repository:** https://github.com/oeg-upm/rsfc
-- **Assessment date:** 2026-12-11T08:23:36Z
+- **Assessment date:** 2026-12-14T11:38:01Z
 - **Total checks:** 43
 
 ## Summary
 
-- **Passed (`true`)**: 36
-- **Failed (`false`)**: 7
+- **Passed (`true`)**: 37
+- **Failed (`false`)**: 6
 - **Errors (`error`)**: 0
 
 ## Results Table
@@ -51,7 +51,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 | [RSFC-13-3](https://w3id.org/rsfc/test/RSFC-13-3) | Dependencies have version numbers | false |
 | [RSFC-13-4](https://w3id.org/rsfc/test/RSFC-13-4) | Dependencies are in a machine-readable format | true |
 | [RSFC-14-1](https://w3id.org/rsfc/test/RSFC-14-1) | Tests are provided | true |
-| [RSFC-14-2](https://w3id.org/rsfc/test/RSFC-14-2) | There are actions to automate tests | false |
+| [RSFC-14-2](https://w3id.org/rsfc/test/RSFC-14-2) | There are actions to automate tests | true |
 | [RSFC-15-1](https://w3id.org/rsfc/test/RSFC-15-1) | There is a license | true |
 | [RSFC-15-2](https://w3id.org/rsfc/test/RSFC-15-2) | License is in SPDX format | true |
 | [RSFC-16-1](https://w3id.org/rsfc/test/RSFC-16-1) | License is referenced in metadata files | true |
@@ -75,7 +75,6 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Process:** Searches for a Zenodo badge in the README file of the repository
 - **Evidence:** A Zenodo DOI identifier was found in:
 	- https://doi.org/10.5281/zenodo.16531481
-	- https://doi.org/10.5281/zenodo.24132286
 - **Suggestions:** N/A
 
 ### archived_in_software_heritage
@@ -98,10 +97,9 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Checks if a version number for the software is indicated in the CITATION.cff, codemeta.json or package files(i.e. pyproject.toml, pom.xml, etc.)
 - **Evidence:** Found the software version in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/CITATION.cff
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://zenodo.org/records/24132286
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/CITATION.cff
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
 - **Suggestions:** N/A
 
 <a id="descriptive_metadata-https---w3id-org-rsfc-test-rsfc-04-1"></a>
@@ -119,7 +117,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Test ID:** https://w3id.org/rsfc/test/RSFC-04-3
 - **Result:** true
 - **Process:** Checks if there is a title and a description for the software in the metadata
-- **Evidence:** Found title in https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/README.md and description (no source found, obtained via GitHub_API).
+- **Evidence:** Found title in https://raw.githubusercontent.com/oeg-upm/rsfc/main/README.md and description (no source found, obtained via GitHub_API).
 - **Suggestions:** N/A
 
 <a id="descriptive_metadata-https---w3id-org-rsfc-test-rsfc-04-4"></a>
@@ -128,7 +126,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Test ID:** https://w3id.org/rsfc/test/RSFC-04-4
 - **Result:** true
 - **Process:** Searches for description, programming languages, date of creation and keywords in the repository
-- **Evidence:** Descriptive metadata found in: Description [https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json, https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml, https://zenodo.org/records/24132286], Languages [https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json], Date Created [https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json], Keywords [https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json, https://zenodo.org/records/24132286]
+- **Evidence:** Descriptive metadata found in: Description [https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json, https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml], Languages [https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json], Date Created [https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json], Keywords [https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json]
 - **Suggestions:** N/A
 
 <a id="descriptive_metadata-https---w3id-org-rsfc-test-rsfc-04-5"></a>
@@ -147,10 +145,9 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for authors in various files of the repository (i.e. CITATION.cff, AUTHORS.md, codemeta.json)
 - **Evidence:** Authors were found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/CITATION.cff
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://zenodo.org/records/24132286
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/CITATION.cff
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
 - **Suggestions:** N/A
 
 <a id="descriptive_metadata-https---w3id-org-rsfc-test-rsfc-06-3"></a>
@@ -160,8 +157,8 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** false
 - **Process:** Checks if all authors stated in the CITATION.cff file have an ORCID assigned
 - **Evidence:** Authors that do not have an orcid were found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/CITATION.cff
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/CITATION.cff
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json
 - **Suggestions:** When documenting your software's authors, you should include their ORCIDs if possible.
 
 ### has_active_communication_channels
@@ -184,7 +181,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for contributors in various files of the repository (i.e. codemeta.json, pyproject.toml, pom.xml)'
 - **Evidence:** Contributors were found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json
 - **Suggestions:** N/A
 
 ### has_contribution_guidelines
@@ -207,6 +204,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for release tags in the repository
 - **Evidence:** These releases were found:
+	- https://github.com/oeg-upm/rsfc/releases/tag/v0.2.3
 	- https://github.com/oeg-upm/rsfc/releases/tag/v0.2.2
 	- https://github.com/oeg-upm/rsfc/releases/tag/v0.2.1
 	- https://github.com/oeg-upm/rsfc/releases/tag/v0.2.0
@@ -313,10 +311,11 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 #### There are actions to automate tests
 
 - **Test ID:** https://w3id.org/rsfc/test/RSFC-14-2
-- **Result:** false
+- **Result:** true
 - **Process:** Searches for workflows that contain test or tests in their names
-- **Evidence:** Could not find any workflows or actions that mention test in their names
-- **Suggestions:** You should include github actions that run tests to ensure quality. More information at https://everse.software/RSQKit/task_automation_github_actions
+- **Evidence:** There are workflows or actions that perform automated tests
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/.github/workflows/tests.yml
+- **Suggestions:** N/A
 
 <a id="repository_workflows-https---w3id-org-rsfc-test-rsfc-19-1"></a>
 #### Repository has workflows
@@ -325,9 +324,10 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for workflows in the repository
 - **Evidence:** Workflows were found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/.github/workflows/pypi-publish.yml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/.github/workflows/run-rsfc.yml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/.github/workflows/use-rsfc.yml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/.github/workflows/pypi-publish.yml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/.github/workflows/run-rsfc.yml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/.github/workflows/tests.yml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/.github/workflows/use-rsfc.yml
 - **Suggestions:** N/A
 
 ### requirements_specified
@@ -339,9 +339,9 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for dependencies in project configuration files, README and dependencies files such as requirements.txt
 - **Evidence:** Requirements were found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt, https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/README.md
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt, https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/README.md
 - **Suggestions:** N/A
 
 <a id="requirements_specified-https---w3id-org-rsfc-test-rsfc-13-3"></a>
@@ -361,177 +361,177 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Checks if dependencies are indicated in a machine-readable file
 - **Evidence:** There is a machine-readable file for dependencies at:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/requirements.txt
 - **Suggestions:** N/A
 
 ### software_has_citation
@@ -552,7 +552,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for a CITATION.cff file and README file in the repository
 - **Evidence:** A citation was found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/CITATION.cff
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/CITATION.cff
 - **Suggestions:** N/A
 
 ### software_has_documentation
@@ -573,7 +573,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for contact and support information in the repository
 - **Evidence:** Contact and support information was found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/README.md
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/README.md
 - **Suggestions:** N/A
 
 <a id="software_has_documentation-https---w3id-org-rsfc-test-rsfc-05-3"></a>
@@ -583,7 +583,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for a README file in the root repository and other forms of documentation such as a Read The Docs badge or url
 - **Evidence:** Documentation was found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/README.md
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/README.md
 - **Suggestions:** N/A
 
 <a id="software_has_documentation-https---w3id-org-rsfc-test-rsfc-13-2"></a>
@@ -593,7 +593,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for installation instructions in the README file of the repository
 - **Evidence:** Installation instructions were found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/README.md
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/README.md
 - **Suggestions:** N/A
 
 ### software_has_license
@@ -605,11 +605,10 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for a file named 'LICENSE' or 'LICENSE.md' in the root of the repository.
 - **Evidence:** A license was found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/LICENSE
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/pyproject.toml
-	- https://zenodo.org/records/24132286
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/codemeta.json
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/CITATION.cff
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/codemeta.json
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/CITATION.cff
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/LICENSE
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/pyproject.toml
 - **Suggestions:** N/A
 
 <a id="software_has_license-https---w3id-org-rsfc-test-rsfc-15-2"></a>
@@ -639,9 +638,15 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for files and/or directories that mention test in their names. Also, ignores doc and docs directories
 - **Evidence:** Files and/or directories that mention test were found at:
+	- .github/workflows/tests.yml
 	- tests
-	- tests/prueba_local.py
+	- tests/__init__.py
+	- tests/conftest.py
+	- tests/test_checks_request.py
+	- tests/test_github_harvester.py
+	- tests/test_input_handling.py
 	- tests/test_main.py
+	- tests/test_zenodo_harvester.py
 - **Suggestions:** N/A
 
 ### software_is_containerized
@@ -653,7 +658,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches in the root of the repository for container files such as dockerfile, apptainer, podman, etc.
 - **Evidence:** Found container files at:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/Dockerfile
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/Dockerfile
 - **Suggestions:** N/A
 
 ### support_issue_tracking
@@ -676,7 +681,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Searches for a repo status badge in the README file of the repository
 - **Evidence:** A repo status badge was found in:
-	- https://raw.githubusercontent.com/oeg-upm/rsfc/v0.2.2/README.md
+	- https://raw.githubusercontent.com/oeg-upm/rsfc/main/README.md
 - **Suggestions:** N/A
 
 <a id="version_control_use-https---w3id-org-rsfc-test-rsfc-09-1"></a>
@@ -695,7 +700,7 @@ An automated assessment of the rsfc tool based on the EVERSE software quality in
 - **Result:** true
 - **Process:** Checks if the software repository has a commits history
 - **Evidence:** A commit history was found in:
-	- https://api.github.com/repos/oeg-upm/rsfc/commits?sha=v0.2.2&since=2026-09-12T08:23:27.602802+00:00&per_page=100
+	- https://api.github.com/repos/oeg-upm/rsfc/commits?sha=main&since=2026-09-15T11:37:49.331014+00:00&per_page=100
 - **Suggestions:** N/A
 
 <a id="version_control_use-https---w3id-org-rsfc-test-rsfc-17-3"></a>

@@ -1,124 +1,76 @@
 #!/bin/bash
+# Run RSFC inside its Docker container.
+#
+# Usage: ./run_rsfc.sh [RSFC options]
+#   Same options as the rsfc command (run './run_rsfc.sh --help' to list them).
+#   Paths given to --local and --metadata are mounted into the container automatically.
+#   Results are written to ./rsfc_output/ and ./RSFC_REPORT.md in the current directory.
+#
+# Image: set RSFC_IMAGE to use another image (default: rsfc-docker, built locally), e.g.
+#   RSFC_IMAGE=<dockerhub-user>/rsfc:latest ./run_rsfc.sh --repo https://github.com/owner/repo
+#
+# Only --local and --metadata are handled here (they need a volume). Every other option is
+# passed to rsfc unchanged, so its validation and error messages always match the current version.
+
 set -e
 
-REPO_URL=""
-LOCAL_PATH=""
-METADATA_PATH=""
-TEST_ID=""
-FTR_FLAG=false
-S_FLAG=false
-TOKEN=""
-BRANCH=""
-TAG=""
+IMAGE="${RSFC_IMAGE:-rsfc-docker}"
+
+RSFC_ARGS=()
+DOCKER_MOUNTS=()
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --repo)
-            REPO_URL="$2"
-            shift 2
+        --local|--local=*)
+            if [[ "$1" == --local=* ]]; then LOCAL_PATH="${1#--local=}"; shift
+            else LOCAL_PATH="${2:-}"; shift; [[ $# -gt 0 ]] && shift; fi
+            if [ -z "$LOCAL_PATH" ] || [ ! -d "$LOCAL_PATH" ]; then
+                echo "Error: '--local' must be an existing directory (got '$LOCAL_PATH')." >&2
+                exit 2
+            fi
+            ABS_LOCAL_PATH=$(cd "$LOCAL_PATH" && pwd)
+            DOCKER_MOUNTS+=(-v "$ABS_LOCAL_PATH:/rsfc/target_repo")
+            RSFC_ARGS+=(--local /rsfc/target_repo)
             ;;
-        --local)
-            LOCAL_PATH="$2"
-            shift 2
-            ;;
-        --metadata)
-            METADATA_PATH="$2"
-            shift 2
-            ;;
-        --id)
-            TEST_ID="$2"
-            shift 2
-            ;;
-        --ftr)
-            FTR_FLAG=true
-            shift
-            ;;
-        -s)
-            S_FLAG=true
-            shift
-            ;;
-        -t)
-            TOKEN="$2"
-            shift 2
-            ;;
-        -b)
-            BRANCH="$2"
-            shift 2
-            ;;
-        -v)
-            TAG="$2"
-            shift 2
+        --metadata|--metadata=*)
+            if [[ "$1" == --metadata=* ]]; then METADATA_PATH="${1#--metadata=}"; shift
+            else METADATA_PATH="${2:-}"; shift; [[ $# -gt 0 ]] && shift; fi
+            if [ -z "$METADATA_PATH" ] || [ ! -f "$METADATA_PATH" ]; then
+                echo "Error: '--metadata' must be an existing file (got '$METADATA_PATH')." >&2
+                exit 2
+            fi
+            ABS_METADATA_PATH=$(cd "$(dirname "$METADATA_PATH")" && pwd)/$(basename "$METADATA_PATH")
+            DOCKER_MOUNTS+=(-v "$ABS_METADATA_PATH:/rsfc/somef_metadata.json")
+            RSFC_ARGS+=(--metadata /rsfc/somef_metadata.json)
             ;;
         *)
-            echo "Unknown argument: $1"
-            echo "Usage: $0 (--repo <repo_url> | --local <local_path>) [--metadata <metadata_file>] [--ftr] [-s] [--id <test_id>] [-t <github_token>] [-b <branch>] [-v <tag>]"
-            exit 1
+            # --repo (GitHub/GitLab URL or Zenodo DOI), -b, -v, -t, --id, --ftr, -s, --help...
+            RSFC_ARGS+=("$1")
+            shift
             ;;
     esac
 done
 
-if [ -n "$REPO_URL" ] && [ -n "$LOCAL_PATH" ]; then
-    echo "Error: You cannot use '--repo' and '--local' at the same time."
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1 && [[ "$IMAGE" != */* ]]; then
+    echo "Error: Docker image '$IMAGE' not found. Build it first with:" >&2
+    echo "  docker build -t $IMAGE ." >&2
+    echo "or use a published image: RSFC_IMAGE=<dockerhub-user>/rsfc:latest $0 ..." >&2
     exit 1
 fi
 
-if [ -z "$REPO_URL" ] && [ -z "$LOCAL_PATH" ]; then
-    echo "Error: Either '--repo' or '--local' must be provided."
-    exit 1
-fi
-
-if [ -n "$LOCAL_PATH" ] && { [ -n "$BRANCH" ] || [ -n "$TAG" ] || [ -n "$TOKEN" ]; }; then
-    echo "Error: Remote options (-b, -v, -t) cannot be used with '--local'."
-    exit 1
-fi
-
-OUTPUT_DIR="rsfc_output"
+# Outputs: rsfc_output/ (assessment JSON, SOMEF output) and RSFC_REPORT.md.
+# The report file must exist before mounting it, or Docker would create a directory.
+OUTPUT_DIR="$(pwd)/rsfc_output"
+REPORT_FILE="$(pwd)/RSFC_REPORT.md"
 mkdir -p "$OUTPUT_DIR"
-
-VOLUME_MOUNTS=""
-DOCKER_ARGS=""
-
-if [ -n "$REPO_URL" ]; then
-    DOCKER_ARGS="--repo $REPO_URL"
-elif [ -n "$LOCAL_PATH" ]; then
-    ABS_LOCAL_PATH=$(cd "$LOCAL_PATH" && pwd)
-    VOLUME_MOUNTS="-v $ABS_LOCAL_PATH:/rsfc/target_repo"
-    DOCKER_ARGS="--local /rsfc/target_repo"
-fi
-
-if [ -n "$METADATA_PATH" ]; then
-    ABS_METADATA_PATH=$(cd "$(dirname "$METADATA_PATH")" && pwd)/$(basename "$METADATA_PATH")
-    VOLUME_MOUNTS="$VOLUME_MOUNTS -v $ABS_METADATA_PATH:/rsfc/somef_metadata.json"
-    DOCKER_ARGS="$DOCKER_ARGS --metadata /rsfc/somef_metadata.json"
-fi
-
-if [ -n "$BRANCH" ]; then
-    DOCKER_ARGS="$DOCKER_ARGS -b $BRANCH"
-fi
-
-if [ -n "$TAG" ]; then
-    DOCKER_ARGS="$DOCKER_ARGS -v $TAG"
-fi
-
-if [ "$FTR_FLAG" = true ]; then
-    DOCKER_ARGS="$DOCKER_ARGS --ftr"
-fi
-
-if [ "$S_FLAG" = true ]; then
-    DOCKER_ARGS="$DOCKER_ARGS -s"
-fi
-
-if [ -n "$TEST_ID" ]; then
-    DOCKER_ARGS="$DOCKER_ARGS --id $TEST_ID"
-fi
-
-if [ -n "$TOKEN" ]; then
-    DOCKER_ARGS="$DOCKER_ARGS -t $TOKEN"
-fi
+touch "$REPORT_FILE"
+# Don't leave an empty report behind if RSFC fails or only prints --help
+trap '[ -s "$REPORT_FILE" ] || rm -f "$REPORT_FILE"' EXIT
 
 docker run --rm \
-    -v "$(pwd)/$OUTPUT_DIR:/rsfc/rsfc_output" \
-    $VOLUME_MOUNTS \
+    -v "$OUTPUT_DIR:/rsfc/rsfc_output" \
+    -v "$REPORT_FILE:/rsfc/RSFC_REPORT.md" \
+    "${DOCKER_MOUNTS[@]}" \
     -e PYTHONWARNINGS="ignore" \
-    rsfc-docker \
-    $DOCKER_ARGS
+    "$IMAGE" \
+    "${RSFC_ARGS[@]}"
