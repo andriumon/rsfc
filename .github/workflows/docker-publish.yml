@@ -1,9 +1,3 @@
-# Builds the RSFC Docker image and publishes it to GitHub Container Registry (ghcr.io)
-# when a release is published, or when run by hand from the Actions tab.
-# The image belongs to the repository owner (e.g. ghcr.io/oeg-upm/rsfc), not to a
-# personal account, and no secrets are needed: it authenticates with the GITHUB_TOKEN
-# that GitHub creates for every run.
-
 name: Publish RSFC image to GitHub Container Registry
 
 on:
@@ -25,14 +19,11 @@ jobs:
       packages: write   # needed to push to ghcr.io with GITHUB_TOKEN
 
     steps:
-      # Code to build: the release tag, the tag typed by hand, or the selected branch
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.version || github.ref }}
 
-      # Older tags still have the old Dockerfile (it cloned main instead of using the
-      # checked-out code), so the build files always come from the workflow's branch
       - name: Use current Dockerfile and .dockerignore
         if: inputs.version != ''
         uses: actions/checkout@v4
@@ -49,16 +40,9 @@ jobs:
           cp build-files/Dockerfile build-files/.dockerignore .
           rm -rf build-files
 
-      # ghcr.io only accepts lowercase names: ghcr.io/<owner>/<repo>
       - name: Set image name
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
-      # Image tags. For release "v0.2.3", or a manual run with version "v0.2.3":
-      #   0.2.3, 0.2 and v0.2.3
-      # latest is only added by published releases that are not pre-releases, so a manual
-      # rebuild of an old version never moves latest backwards.
-      # A manual run without version is tagged with the branch name (e.g. "main").
-      # The labels include the source repository, so the package is linked to it.
       - name: Extract image tags
         id: meta
         uses: docker/metadata-action@v5
